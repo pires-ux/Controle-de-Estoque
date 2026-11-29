@@ -38,7 +38,9 @@ namespace Api.Controllers
         [Authorize]
         public async Task<IActionResult> Editar(int id,[FromBody] EditProdutoDTO edit)
         {
-            var produto = await _serv.Editar(edit, id);
+            var usuarioId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            int.TryParse(usuarioId, out int num);
+            var produto = await _serv.Editar(edit, id, num);
             if (produto == null) return BadRequest("Não ouve mudança no produto");
 
             return Ok($"Mudança de produto feita");
@@ -48,7 +50,9 @@ namespace Api.Controllers
         [Authorize]
         public async Task<IActionResult> Mostrar()
         {
-            var produtos = await _serv.Mostrar();
+            var usuarioId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            int.TryParse(usuarioId, out int num);
+            var produtos = await _serv.Mostrar(num);
             if(produtos == null)return BadRequest("Nenhum produto encontrado");
 
             return Ok(produtos);
@@ -58,10 +62,12 @@ namespace Api.Controllers
         [Authorize]
         public async Task<IActionResult> Excluir(int id)
         {
-            if (!await _serv.Excluir(id)) {
-                BadRequest("produto não encontrado"); 
-            }
-            return Ok("Produto excluido");
+            var usuarioId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            int.TryParse(usuarioId, out int num);
+            if (await _serv.Excluir(id, num)) {
+                return Ok("Produto excluido");
+            }           
+            return BadRequest("produto não encontrado");
         }
 
 

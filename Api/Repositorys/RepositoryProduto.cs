@@ -35,11 +35,11 @@ namespace Api.Repositorys
             }
         }
 
-        public async Task<Produto> Editar(EditProdutoDTO edit, int id)
+        public async Task<Produto> Editar(EditProdutoDTO edit, int id, int usuarioId)
         {
             var editarProduto = _db.Produtos.Find(id);
 
-            if(editarProduto == null)
+            if(editarProduto == null || editarProduto.UsuarioId != usuarioId)
             {
                 return null;
             }
@@ -53,15 +53,15 @@ namespace Api.Repositorys
             _db.SaveChanges();
             
             var produto = _db.Produtos.Find(id);
-            _log.LogInformation($"mudança feita {produto}");
+            _log.LogInformation($"produto");
             return produto!;
         }
 
 
-        public async Task<bool> Excluir(int id)
+        public async Task<bool> Excluir(int id, int usuarioId)
         {
             var produtoDeletar = _db.Produtos.Find(id);
-            if(produtoDeletar != null)
+            if(produtoDeletar != null && produtoDeletar.UsuarioId == usuarioId)
             {
                 _db.Produtos.Remove(produtoDeletar);
                 _db.SaveChanges();
@@ -71,9 +71,9 @@ namespace Api.Repositorys
         }
 
 
-        public async Task<List<Produto>> Mostrar()
+        public async Task<List<Produto>> Mostrar(int usuarioId)
         {
-            return _db.Produtos.ToList();
+            return _db.Produtos.Where(u => u.UsuarioId == usuarioId).ToList();
         }
     }
 }

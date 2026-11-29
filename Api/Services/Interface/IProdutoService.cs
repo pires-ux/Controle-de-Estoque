@@ -7,9 +7,9 @@ namespace Api.Services.Interface
     {
 
         Task<bool> Adicionar(AdicionarProdutoDTO adicionar);
-        Task<Produto> Editar(EditProdutoDTO edit, int id);
-        Task<bool> Excluir(int id);
-        Task<List<Produto>> Mostrar();
+        Task<Produto> Editar(EditProdutoDTO edit, int id, int usuarioId);
+        Task<bool> Excluir(int id, int usuarioId);
+        Task<List<Produto>> Mostrar(int usuarioId);
 
     }
 }

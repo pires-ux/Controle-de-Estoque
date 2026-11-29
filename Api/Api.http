@@ -15,8 +15,8 @@ Content-Type: application/json
 POST {{Api_HostAddress}}/api/Usuario/login
 Content-Type: application/json
 {
-    "email": "adriaono@gmail.com",
-    "senha": "123456"
+    "email": "luis@gmail.com",
+    "senha": "1234567"
 }
 
 
@@ -39,18 +39,18 @@ Authorization: Bearer {{login.response.body.$.token}}
 
 
 ###
-DELETE {{Api_HostAddress}}/api/Produto/Excluir/1
+DELETE {{Api_HostAddress}}/api/Produto/Excluir/4
 Accept: application/json
-
+Authorization: Bearer {{login.response.body.$.token}}
 
 ###
-PUT {{Api_HostAddress}}/api/Produto/EditarProduto/1004
+PUT {{Api_HostAddress}}/api/Produto/EditarProduto/8
 Content-Type: application/json
-
+Authorization: Bearer {{login.response.body.$.token}}
 {
-    "nomeproduto": "arroz 5KG",
-    "descricao": "alimento",
-    "preco": 20.5,
+    "nomeproduto": "Uva 500g",
+    "descricao": "fruta",
+    "preco": 14.5,
     "quantidade": 60,
-    "totalvalor": 1230
+    "totalvalor": 897
 }

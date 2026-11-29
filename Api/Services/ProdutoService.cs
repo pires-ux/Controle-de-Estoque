@@ -35,12 +35,12 @@ namespace Api.Services
             return true;
         }
 
-        public async Task<Produto> Editar(EditProdutoDTO edit, int id)
+        public async Task<Produto> Editar(EditProdutoDTO edit, int id, int usuarioId)
         {
             try
             {
 
-                var produto = await _repo.Editar(edit, id);
+                var produto = await _repo.Editar(edit, id, usuarioId);
 
                 if (produto == null) return null;
 
@@ -64,9 +64,9 @@ namespace Api.Services
         }
 
 
-        public async Task<bool> Excluir(int id)
+        public async Task<bool> Excluir(int id, int usuarioId)
         {
-            if (!await _repo.Excluir(id))
+            if (!await _repo.Excluir(id, usuarioId))
             {
                 return false;
             }
@@ -74,9 +74,9 @@ namespace Api.Services
         }
 
 
-        public Task<List<Produto>> Mostrar()
+        public Task<List<Produto>> Mostrar(int usuarioId)
         {
-            var produtos = _repo.Mostrar();
+            var produtos = _repo.Mostrar(usuarioId);
             if (produtos == null) return null!;
 
             return produtos;
