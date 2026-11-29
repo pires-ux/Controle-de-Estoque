@@ -2,24 +2,12 @@
 const apiMostrar = "https://localhost:7140/api/Produto/Mostrar";
 const apiExcluir = "https://localhost:7140/api/Produto/Excluir";
 const apiEditar = "https://localhost:7140/api/Produto/EditarProduto";
-
+import { headersAutenticados } from "./Autenticacao.js";
 
 const token = localStorage.getItem("token");
 
 if (!token) {
     window.location.href = "../Html/Login.html";
-}
-
-function headersAutenticados(conteudoJson = false) {
-    const headers = {
-        Authorization: `Bearer ${token}`
-    };
-
-    if (conteudoJson) {
-        headers["Content-Type"] = "application/json";
-    }
-
-    return headers;
 }
 
 function tratarNaoAutorizado(response) {

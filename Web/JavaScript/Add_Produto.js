@@ -1,7 +1,6 @@
 const apiAdicionar = "https://localhost:7140/api/Produto/AddProduto"
 
-
-
+import { headersAutenticados } from "./Autenticacao.js";
 //Tela Add_Produto 
 //---------------------------------------------------------------------
 
@@ -15,7 +14,7 @@ forms.addEventListener("submit", async (event) => {
     var estoque = Number(document.querySelector("#Addestoque").value)
 
     const produto = {
-        nomeproduto: document.querySelector("#Addproduto").value,
+        nomeproduto: document.querySelector("#AddProduto").value,
         descricao: document.querySelector("#Adddescricao").value,
         preco: preco,
         estoque: estoque,
@@ -25,7 +24,7 @@ forms.addEventListener("submit", async (event) => {
     try{
         const response = await fetch(apiAdicionar, {
             method: "POST",
-            headers: {"Content-Type": "application/json"},
+            headers: headersAutenticados(true),
             body: JSON.stringify(produto)
         })
 
@@ -34,10 +33,11 @@ forms.addEventListener("submit", async (event) => {
             throw new Error(response.status)
         }else{
             alert("produto adicionado")
+            window.location.href = "../Html/Tela_Principal.html"
         }
     }
     catch(error){
-        console.error("erro ao acessar api")
+        console.error("erro ao acessar api", error)
 
     }
 
