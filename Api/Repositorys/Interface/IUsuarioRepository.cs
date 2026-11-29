@@ -1,4 +1,4 @@
-﻿using Api.DTOs.Usuario;
+﻿using Api.DTOs.UsuarioDTO;
 using Api.Models;
 
 namespace Api.Repositorys.Interface

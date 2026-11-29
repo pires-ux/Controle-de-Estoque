@@ -1,4 +1,4 @@
-﻿using Api.DTOs.Produto;
+﻿using Api.DTOs.ProdutoDTO;
 using Api.Models;
 using Api.Repositorys.Interface;
 using Api.Services.Interface;
@@ -18,7 +18,7 @@ namespace Api.Services
         }
 
 
-        public async Task<bool> Adicionar( AdicionarProdutoDTO adicionar)
+        public async Task<bool> Adicionar(AdicionarProdutoDTO adicionar)
         {
             var produto = new Produto
             {

@@ -1,7 +1,7 @@
 ﻿using Api.Atributte;
 using System.ComponentModel.DataAnnotations;
 
-namespace Api.DTOs.Usuario
+namespace Api.DTOs.UsuarioDTO
 {
     public class CriarUsuarioDTO
     {

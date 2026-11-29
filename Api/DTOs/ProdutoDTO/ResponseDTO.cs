@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Api.DTOs.Produto
+namespace Api.DTOs.ProdutoDTO
 {
     public class ResponseDTO
     {

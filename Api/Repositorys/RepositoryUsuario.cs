@@ -1,5 +1,5 @@
 ﻿using Api.Data;
-using Api.DTOs.Usuario;
+using Api.DTOs.UsuarioDTO;
 using Api.Models;
 using Api.Repositorys.Interface;
 using Api.Services.Interface;

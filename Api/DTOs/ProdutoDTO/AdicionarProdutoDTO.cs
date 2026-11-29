@@ -1,7 +1,7 @@
 ﻿using Api.Models;
 using System.ComponentModel.DataAnnotations;
 
-namespace Api.DTOs.Produto
+namespace Api.DTOs.ProdutoDTO
 {
     public class AdicionarProdutoDTO
     {
@@ -19,6 +19,6 @@ namespace Api.DTOs.Produto
 
         public decimal TotalValor { get; set; }
 
-
+        public Usuario usuario { get; set; }
     }
 }

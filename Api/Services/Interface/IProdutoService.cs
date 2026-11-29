@@ -1,4 +1,4 @@
-﻿using Api.DTOs.Produto;
+﻿using Api.DTOs.ProdutoDTO;
 using Api.Models;
 
 namespace Api.Services.Interface

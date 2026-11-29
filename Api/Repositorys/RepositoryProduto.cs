@@ -1,5 +1,5 @@
 ﻿using Api.Data;
-using Api.DTOs.Produto;
+using Api.DTOs.ProdutoDTO;
 using Api.Models;
 using Api.Repositorys.Interface;
 using Microsoft.EntityFrameworkCore;

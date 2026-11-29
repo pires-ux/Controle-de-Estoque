@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Api.DTOs.Usuario
+namespace Api.DTOs.UsuarioDTO
 {
     public class LoginDTO
     {
