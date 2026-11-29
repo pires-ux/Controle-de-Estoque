@@ -46,12 +46,12 @@ namespace Api.Migrations
                     b.Property<decimal>("TotalValor")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("usuarioId")
+                    b.Property<int>("UsuarioId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("usuarioId");
+                    b.HasIndex("UsuarioId");
 
                     b.ToTable("Produtos");
                 });
@@ -86,7 +86,7 @@ namespace Api.Migrations
                 {
                     b.HasOne("Api.Models.Usuario", "usuario")
                         .WithMany("Produtos")
-                        .HasForeignKey("usuarioId")
+                        .HasForeignKey("UsuarioId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

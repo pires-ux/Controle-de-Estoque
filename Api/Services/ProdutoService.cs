@@ -22,6 +22,7 @@ namespace Api.Services
         {
             var produto = new Produto
             {
+                UsuarioId = adicionar.UsuarioId,
                 Descricao = adicionar.Descricao,
                 Preco = adicionar.Preco,
                 ProdutoNome = adicionar.NomeProduto,

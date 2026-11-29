@@ -22,7 +22,10 @@ namespace Api.Repositorys
         {
             try
             {
+                var usuario = _db.Usuarios.Find(adicionar.UsuarioId);
+                adicionar.usuario = usuario!;
                 _db.Produtos.Add(adicionar);
+                usuario.Produtos.Add(adicionar);
                 _db.SaveChanges();
                 return true;
             }

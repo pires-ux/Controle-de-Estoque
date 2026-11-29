@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Api.Models
@@ -6,6 +6,8 @@ namespace Api.Models
     public class Produto
     {
         public int Id { get; set; }
+
+        public int UsuarioId { get; set; }
 
         [Required]
         public string ProdutoNome { get; set; }

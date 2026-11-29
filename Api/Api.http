@@ -15,14 +15,15 @@ Content-Type: application/json
 POST {{Api_HostAddress}}/api/Usuario/login
 Content-Type: application/json
 {
-    "email": "luis@gmail.com",
-    "senha": "1234567"
+    "email": "adriaono@gmail.com",
+    "senha": "123456"
 }
 
 
 ###
 POST {{Api_HostAddress}}/api/Produto/AddProduto
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
 {
     "nomeproduto": "Arroz 5KG",
     "descricao": "Alimento",

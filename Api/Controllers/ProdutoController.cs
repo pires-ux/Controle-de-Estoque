@@ -27,6 +27,8 @@ namespace Api.Controllers
         public async Task<IActionResult> AdicionarProduto([FromBody] AdicionarProdutoDTO adicionar)
         {
             var usuarioId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            int.TryParse(usuarioId, out int num);
+            adicionar.UsuarioId = num;
             var adicionou = await _serv.Adicionar(adicionar);
             if (!adicionou) return BadRequest("erro ao adicionar produto");
             return Ok("Produto adicionado");
