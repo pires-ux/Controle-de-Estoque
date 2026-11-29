@@ -1,0 +1,132 @@
+const apiMostrar = "https://localhost:7140/api/Produto/Mostrar";
+const apiExcluir = "https://localhost:7140/api/Produto/Excluir";
+const apiEditar = "https://localhost:7140/api/Produto/EditarProduto";
+
+function headersAutenticados(conteudoJson = false) {
+    const token = localStorage.getItem("token");
+    const headers = {};
+
+    if (token) {
+        headers.Authorization = `Bearer ${token}`;
+    }
+
+    if (conteudoJson) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    return headers;
+}
+
+function tratarNaoAutorizado(response) {
+    if (response.status === 401) {
+        localStorage.removeItem("token");
+        window.location.href = "../Html/Login.html";
+        return true;
+    }
+
+    return false;
+}
+
+
+// --------------------------------------------------
+// Função Adicionar
+// --------------------------------------------------
+export async function Adicionar(produto){
+    try{
+        const response = await fetch(apiAdicionar, {
+            method: "POST",
+            headers: headersAutenticados(true),
+            body: JSON.stringify(produto)
+        })
+
+        if(!response.ok){
+            alert("erro ao adicionar produto")
+            throw new Error(response.status)
+        }else{
+            alert("produto adicionado")
+            window.location.href = "../Html/Tela_Principal.html"
+        }
+    }
+    catch(error){
+        console.error("erro ao acessar api", error)
+
+    }
+}
+
+
+// --------------------------------------------------
+// Função Mostrar
+// --------------------------------------------------
+export async function Mostrar() {   
+
+    const response = await fetch(apiMostrar,{
+            method: "GET",
+            headers: headersAutenticados()
+        });
+
+        if (tratarNaoAutorizado(response)) {
+            return;
+        }
+
+        const produtos = await response.json();
+        return produtos
+}
+
+
+
+// --------------------------------------------------
+// FUNÇÃO DELETE
+// --------------------------------------------------
+async function Excluir(id) {
+
+    const response = await fetch(`${apiExcluir}/${id}`, {
+        method: "DELETE",
+        headers: headersAutenticados()
+    });
+
+    if (tratarNaoAutorizado(response)) {
+        return false;
+    }
+
+    if (response.ok) {
+
+        console.log("Produto deletado");
+
+        return true;
+
+    } else {
+
+        console.error("Erro ao excluir:", response.status);
+
+        return false;
+    }
+}  
+
+
+// --------------------------------------------------
+//  FUNÇÃO PUT
+// --------------------------------------------------
+
+async function Editar(id, novoProduto) {
+
+    const response = await fetch(`${apiEditar}/${id}`, {
+        method: "PUT",
+        headers: headersAutenticados(true),
+        body: JSON.stringify(novoProduto)
+    });
+
+    if (tratarNaoAutorizado(response)) {
+        return;
+    }
+
+    if (response.ok) {
+
+        console.log("Produto atualizado");
+
+        msgEditar.style.display = "none";
+
+    } else {
+
+          console.error("Erro ao editar:", response.status);
+    }
+}

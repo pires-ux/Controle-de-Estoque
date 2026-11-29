@@ -1,24 +1,6 @@
+import * as Api from "./Api.js";
 
-const apiMostrar = "https://localhost:7140/api/Produto/Mostrar";
-const apiExcluir = "https://localhost:7140/api/Produto/Excluir";
-const apiEditar = "https://localhost:7140/api/Produto/EditarProduto";
-import { headersAutenticados } from "./Autenticacao.js";
 
-const token = localStorage.getItem("token");
-
-if (!token) {
-    window.location.href = "../Html/Login.html";
-}
-
-function tratarNaoAutorizado(response) {
-    if (response.status === 401) {
-        localStorage.removeItem("token");
-        window.location.href = "../Html/Login.html";
-        return true;
-    }
-
-    return false;
-}
 
 // Elementos do HTML
 const tabela = document.querySelector("tbody");
@@ -39,17 +21,7 @@ let idProdutoEditando = null;
 window.addEventListener("load", async function carregar() {
 
     console.log("Página completamente carregada!");
-
-    const response = await fetch(apiMostrar,{
-        method: "GET",
-        headers: headersAutenticados()
-    });
-
-    if (tratarNaoAutorizado(response)) {
-        return;
-    }
-
-    const produtos = await response.json();
+    const produtos = await Api.Mostrar();
 
     Listar(produtos);
 });
@@ -66,7 +38,11 @@ function Listar(response) {
     // Limpa a tabela antes de adicionar os produtos
     tabela.innerHTML = "";
 
+    console.log(produtos);
+console.log(typeof produtos);
+console.log(Array.isArray(produtos));
     produtos.forEach(produto => {
+
 
         const linha = document.createElement("tr");
 
@@ -167,60 +143,9 @@ formulario.addEventListener("submit", async function(event) {
 });
 
 
-// --------------------------------------------------
-// 6. FUNÇÃO DELETE
-// --------------------------------------------------
-
-async function Excluir(id) {
-
-    const response = await fetch(`${apiExcluir}/${id}`, {
-        method: "DELETE",
-        headers: headersAutenticados()
-    });
-
-    if (tratarNaoAutorizado(response)) {
-        return false;
-    }
-
-    if (response.ok) {
-
-        console.log("Produto deletado");
-
-        return true;
-
-    } else {
-
-        console.error("Erro ao excluir:", response.status);
-
-        return false;
-    }
-}
 
 
-// --------------------------------------------------
-// 7. FUNÇÃO PUT
-// --------------------------------------------------
 
-async function Editar(id, novoProduto) {
 
-    const response = await fetch(`${apiEditar}/${id}`, {
-        method: "PUT",
-        headers: headersAutenticados(true),
-        body: JSON.stringify(novoProduto)
-    });
 
-    if (tratarNaoAutorizado(response)) {
-        return;
-    }
 
-    if (response.ok) {
-
-        console.log("Produto atualizado");
-
-        msgEditar.style.display = "none";
-
-    } else {
-
-          console.error("Erro ao editar:", response.status);
-    }
-}
