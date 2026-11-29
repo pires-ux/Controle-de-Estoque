@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Api.Models;
+using System.ComponentModel.DataAnnotations;
 
 namespace Api.DTOs.Produto
 {
@@ -17,6 +18,7 @@ namespace Api.DTOs.Produto
         public int Estoque { get; set; }
 
         public decimal TotalValor { get; set; }
+
 
     }
 }

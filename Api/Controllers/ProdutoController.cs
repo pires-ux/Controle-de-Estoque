@@ -3,6 +3,7 @@ using Api.Services.Interface;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace Api.Controllers
 {
@@ -25,6 +26,8 @@ namespace Api.Controllers
         [Authorize]
         public async Task<IActionResult> AdicionarProduto([FromBody] AdicionarProdutoDTO adicionar)
         {
+            var usuarioId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            adicionar.
             var adicionou = await _serv.Adicionar(adicionar);
             if (!adicionou) return BadRequest("erro ao adicionar produto");
             return Ok("Produto adicionado");

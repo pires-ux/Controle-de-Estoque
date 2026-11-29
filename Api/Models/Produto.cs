@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Api.Models
 {
@@ -13,6 +14,7 @@ namespace Api.Models
         public string Descricao { get; set; }
 
         [Required]
+        [Column(TypeName = "decimal(18,2)")]
         public decimal Preco { get; set; }
 
         [Required]

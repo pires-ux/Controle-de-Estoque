@@ -28,6 +28,8 @@ formulario.addEventListener("submit", async (event) => {
         if (response.ok) {
 
             alert("Login realizado com sucesso!");
+            var resultado = await response.json()
+            localStorage.setItem("token", resultado.token)
 
             window.location.href = "../Html/Tela_Principal.html";
 

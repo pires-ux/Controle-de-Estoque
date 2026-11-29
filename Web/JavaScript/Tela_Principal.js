@@ -3,6 +3,35 @@ const apiMostrar = "https://localhost:7140/api/Produto/Mostrar";
 const apiExcluir = "https://localhost:7140/api/Produto/Excluir";
 const apiEditar = "https://localhost:7140/api/Produto/EditarProduto";
 
+
+const token = localStorage.getItem("token");
+
+if (!token) {
+    window.location.href = "../Html/Login.html";
+}
+
+function headersAutenticados(conteudoJson = false) {
+    const headers = {
+        Authorization: `Bearer ${token}`
+    };
+
+    if (conteudoJson) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    return headers;
+}
+
+function tratarNaoAutorizado(response) {
+    if (response.status === 401) {
+        localStorage.removeItem("token");
+        window.location.href = "../Html/Login.html";
+        return true;
+    }
+
+    return false;
+}
+
 // Elementos do HTML
 const tabela = document.querySelector("tbody");
 const msgEditar = document.querySelector("#msgEditar");
@@ -23,7 +52,15 @@ window.addEventListener("load", async function carregar() {
 
     console.log("Página completamente carregada!");
 
-    const response = await fetch(apiMostrar);
+    const response = await fetch(apiMostrar,{
+        method: "GET",
+        headers: headersAutenticados()
+    });
+
+    if (tratarNaoAutorizado(response)) {
+        return;
+    }
+
     const produtos = await response.json();
 
     Listar(produtos);
@@ -149,8 +186,13 @@ formulario.addEventListener("submit", async function(event) {
 async function Excluir(id) {
 
     const response = await fetch(`${apiExcluir}/${id}`, {
-        method: "DELETE"
+        method: "DELETE",
+        headers: headersAutenticados()
     });
+
+    if (tratarNaoAutorizado(response)) {
+        return false;
+    }
 
     if (response.ok) {
 
@@ -175,11 +217,13 @@ async function Editar(id, novoProduto) {
 
     const response = await fetch(`${apiEditar}/${id}`, {
         method: "PUT",
-        headers: {
-            "Content-Type": "application/json"
-        },
+        headers: headersAutenticados(true),
         body: JSON.stringify(novoProduto)
     });
+
+    if (tratarNaoAutorizado(response)) {
+        return;
+    }
 
     if (response.ok) {
 
@@ -189,6 +233,6 @@ async function Editar(id, novoProduto) {
 
     } else {
 
-        console.error("Erro ao editar:", response.status);
+          console.error("Erro ao editar:", response.status);
     }
 }
