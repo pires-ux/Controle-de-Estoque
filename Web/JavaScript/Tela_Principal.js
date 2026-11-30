@@ -1,7 +1,6 @@
+import * as Api from "./Api.js";
 
-const apiMostrar = "https://localhost:7140/api/Produto/Mostrar";
-const apiExcluir = "https://localhost:7140/api/Produto/Excluir";
-const apiEditar = "https://localhost:7140/api/Produto/EditarProduto";
+
 
 // Elementos do HTML
 const tabela = document.querySelector("tbody");
@@ -22,15 +21,7 @@ let idProdutoEditando = null;
 window.addEventListener("load", async function carregar() {
 
     console.log("Página completamente carregada!");
-
-    const token = localStorage.getItem("jwt");
-
-    const response = await fetch(apiMostrar, {
-        headers: {
-            "Authorization": `Bearer ${token}`
-        }
-    });
-    const produtos = await response.json();
+    const produtos = await Api.Mostrar();
 
     Listar(produtos);
 });
@@ -48,6 +39,7 @@ function Listar(response) {
     tabela.innerHTML = "";
 
     produtos.forEach(produto => {
+
 
         const linha = document.createElement("tr");
 
@@ -101,7 +93,7 @@ tabela.addEventListener("click", async function(event) {
 
         if (resposta) {
 
-            const excluido = await Excluir(id);
+            const excluido = await Api.Excluir(id);
 
             if (excluido) {
                 linha.remove();
@@ -143,64 +135,14 @@ formulario.addEventListener("submit", async function(event) {
         totalvalor: preco * quantidade
     };
 
-    await Editar(idProdutoEditando, dados);
+    await Api.Editar(idProdutoEditando, dados);
     window.location.reload();
 });
 
 
-// --------------------------------------------------
-// 6. FUNÇÃO DELETE
-// --------------------------------------------------
-
-async function Excluir(id) {
-
-    const token = localStorage.getItem("jwt");
-
-    const response = await fetch(`${apiExcluir}/${id}`, {
-        method: "DELETE",
-        headers: {
-            "Authorization": `Bearer ${token}`
-        }
-    });
-
-    if (response.ok) {
-
-        console.log("Produto deletado");
-
-        return true;
-
-    } else {
-
-        console.error("Erro ao excluir:", response.status);
-
-        return false;
-    }
-}
 
 
-// --------------------------------------------------
-// 7. FUNÇÃO PUT
-// --------------------------------------------------
 
-async function Editar(id, novoProduto) {
 
-    const response = await fetch(`${apiEditar}/${id}`, {
-        method: "PUT",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${localStorage.getItem("jwt")}`
-        },
-        body: JSON.stringify(novoProduto)
-    });
 
-    if (response.ok) {
 
-        console.log("Produto atualizado");
-
-        msgEditar.style.display = "none";
-
-    } else {
-
-        console.error("Erro ao editar:", response.status);
-    }
-}

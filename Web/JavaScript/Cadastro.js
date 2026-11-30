@@ -26,9 +26,8 @@ form.addEventListener("submit", async (event) => {
         }
 
         console.log("Usuário cadastrado com sucesso!")
-
-        const token = response.token
-        console.log(token)
+        var resultado = await response.json()
+        localStorage.setItem("token", resultado.token)
         
         window.location.href = "../Html/Tela_Principal.html"
 

@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Api.Models;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -45,5 +47,6 @@ namespace Api.Migrations
                 name: "usuarioId",
                 table: "Produtos");
         }
+
     }
 }

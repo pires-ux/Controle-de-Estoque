@@ -1,7 +1,4 @@
-const apiAdicionar = "https://localhost:7140/api/Produto/AddProduto"
-
-
-
+import * as Api from "./Api.js";
 //Tela Add_Produto 
 //---------------------------------------------------------------------
 
@@ -15,34 +12,13 @@ forms.addEventListener("submit", async (event) => {
     var estoque = Number(document.querySelector("#Addestoque").value)
 
     const produto = {
-        nomeproduto: document.querySelector("#Addproduto").value,
+        nomeproduto: document.querySelector("#AddProduto").value,
         descricao: document.querySelector("#Adddescricao").value,
         preco: preco,
         estoque: estoque,
         totalValor: Multiplicar(estoque, preco)
     }
-
-    try{
-        const response = await fetch(apiAdicionar, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${localStorage.getItem("jwt")}`
-            },
-            body: JSON.stringify(produto)
-        })
-
-        if(!response.ok){
-            alert("erro ao adicionar produto")
-            throw new Error(response.status)
-        }else{
-            alert("produto adicionado")
-        }
-    }
-    catch(error){
-        console.error("erro ao acessar api")
-
-    }
+    var resultado = await Api.Adicionar(produto)
 
 })
 

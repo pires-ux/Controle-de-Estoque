@@ -1,4 +1,4 @@
-﻿namespace Api.DTOs.Produto
+﻿namespace Api.DTOs.ProdutoDTO
 {
     public class EditProdutoDTO
     {

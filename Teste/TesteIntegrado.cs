@@ -1,5 +1,5 @@
 ﻿using Api;
-using Api.DTOs.Usuario;
+using Api.DTOs.UsuarioDTO;
 using Microsoft.Identity.Web.TokenCacheProviders;
 using System.Text.Json;
 using System.Text;

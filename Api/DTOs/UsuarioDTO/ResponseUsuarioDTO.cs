@@ -1,7 +1,7 @@
 ﻿using Api.Migrations;
 using Api.Models;
 
-namespace Api.DTOs.Usuario
+namespace Api.DTOs.UsuarioDTO
 {
     public class ResponseUsuarioDTO
     {

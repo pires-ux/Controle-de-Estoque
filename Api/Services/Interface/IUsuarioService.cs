@@ -1,4 +1,4 @@
-﻿using Api.DTOs.Usuario;
+﻿using Api.DTOs.UsuarioDTO;
 
 namespace Api.Services.Interface
 {
