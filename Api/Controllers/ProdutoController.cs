@@ -23,7 +23,6 @@ namespace Api.Controllers
 
 
         [HttpPost("AddProduto")]
-        [Authorize]
         public async Task<IActionResult> AdicionarProduto([FromBody] AdicionarProdutoDTO adicionar)
         {
             var usuarioId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -35,7 +34,6 @@ namespace Api.Controllers
         }
 
         [HttpPut("EditarProduto/{id}")]
-        [Authorize]
         public async Task<IActionResult> Editar(int id,[FromBody] EditProdutoDTO edit)
         {
             var usuarioId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -47,7 +45,6 @@ namespace Api.Controllers
         }
 
         [HttpGet("Mostrar")]
-        [Authorize]
         public async Task<IActionResult> Mostrar()
         {
             var usuarioId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -59,7 +56,6 @@ namespace Api.Controllers
         }
 
         [HttpDelete("Excluir/{id}")]
-        [Authorize]
         public async Task<IActionResult> Excluir(int id)
         {
             var usuarioId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
