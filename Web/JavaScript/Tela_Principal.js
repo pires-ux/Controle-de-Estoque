@@ -38,9 +38,6 @@ function Listar(response) {
     // Limpa a tabela antes de adicionar os produtos
     tabela.innerHTML = "";
 
-    console.log(produtos);
-console.log(typeof produtos);
-console.log(Array.isArray(produtos));
     produtos.forEach(produto => {
 
 
@@ -96,7 +93,7 @@ tabela.addEventListener("click", async function(event) {
 
         if (resposta) {
 
-            const excluido = await Excluir(id);
+            const excluido = await Api.Excluir(id);
 
             if (excluido) {
                 linha.remove();
@@ -138,7 +135,7 @@ formulario.addEventListener("submit", async function(event) {
         totalvalor: preco * quantidade
     };
 
-    await Editar(idProdutoEditando, dados);
+    await Api.Editar(idProdutoEditando, dados);
     window.location.reload();
 });
 

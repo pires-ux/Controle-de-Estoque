@@ -1,6 +1,7 @@
 const apiMostrar = "https://localhost:7140/api/Produto/Mostrar";
 const apiExcluir = "https://localhost:7140/api/Produto/Excluir";
 const apiEditar = "https://localhost:7140/api/Produto/EditarProduto";
+const apiAdicionar = "https://localhost:7140/api/Produto/AddProduto";
 
 function headersAutenticados(conteudoJson = false) {
     const token = localStorage.getItem("token");
@@ -77,7 +78,7 @@ export async function Mostrar() {
 // --------------------------------------------------
 // FUNÇÃO DELETE
 // --------------------------------------------------
-async function Excluir(id) {
+export async function Excluir(id) {
 
     const response = await fetch(`${apiExcluir}/${id}`, {
         method: "DELETE",
@@ -107,7 +108,7 @@ async function Excluir(id) {
 //  FUNÇÃO PUT
 // --------------------------------------------------
 
-async function Editar(id, novoProduto) {
+export async function Editar(id, novoProduto) {
 
     const response = await fetch(`${apiEditar}/${id}`, {
         method: "PUT",

@@ -1,6 +1,4 @@
-const apiAdicionar = "https://localhost:7140/api/Produto/AddProduto"
-
-import { headersAutenticados } from "./Api.js";
+import * as Api from "./Api.js";
 //Tela Add_Produto 
 //---------------------------------------------------------------------
 
@@ -20,7 +18,7 @@ forms.addEventListener("submit", async (event) => {
         estoque: estoque,
         totalValor: Multiplicar(estoque, preco)
     }
-  
+    var resultado = await Api.Adicionar(produto)
 
 })
 
