@@ -41,11 +41,12 @@ export async function Adicionar(produto){
         })
 
         if(!response.ok){
-            alert("erro ao adicionar produto")
+            console.error("erro ao adicionar produto")
             throw new Error(response.status)
         }else{
-            alert("produto adicionado")
+            console.log("produto adicionado")
             window.location.href = "../Html/Tela_Principal.html"
+            return true
         }
     }
     catch(error){
@@ -66,6 +67,7 @@ export async function Mostrar() {
         });
 
         if (tratarNaoAutorizado(response)) {
+            console.log("Erro na autenticação");
             return;
         }
 
@@ -123,8 +125,7 @@ export async function Editar(id, novoProduto) {
     if (response.ok) {
 
         console.log("Produto atualizado");
-
-        msgEditar.style.display = "none";
+        return true
 
     } else {
 

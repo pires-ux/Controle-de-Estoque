@@ -7,48 +7,118 @@
     <link rel="stylesheet" href="../Css/Telas.css">
 </head>
 <body>
-    <header>
-        <h1>DashBoard</h1>
-    </header>
-    <main>
-        <a href="Add_Produto.html" id="btnAdicionar">+ Adiconar produto</a>
-        <table>
-            <thead>
-                <tr>
-                    <th>Produto</th>
-                    <th>Descrição</th>
-                    <th>Preço</th>
-                    <th>Quantidade</th>
-                    <th>Valor total</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
+    
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon">◇</div>
+                <h2>Controle<br>de Estoque</h2>
+            </div>
 
-            <tbody id="listaProdutos">
+            <nav class="navigation">
+                <a class="nav-link active" href="#dashboard"><span>⌂</span>Dashboard</a>
+                <a class="nav-link" href="#produtos"><span>⬡</span>Produtos</a>
+                <a class="nav-link" href="#vendas"><span>🛒</span>Vendas</a>
+                <a class="nav-link" href="#usuarios"><span>♧</span>Usuários</a>
+                <a class="nav-link" href="#configuracoes"><span>⚙</span>Configurações</a>
+            </nav>
 
-            </tbody>
-        </table>
-    </main>
+            <button class="logout" id="logoutButton"><span>⇥</span>Sair</button>
+        </aside>
 
+        <section class="main-area">
+            <header class="topbar">
+                <button class="icon-button menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+                <div class="profile">
+                    <div class="avatar">A</div>
+                    <span>Administrador</span>
+                    <span class="chevron">⌄</span>
+                </div>
+            </header>
 
-    <div id="msgEditar">
-        <Form id="formEditar">
-            <label for="produto">Produto</label><br>
-            <input type="text" name="produto" id="produto"><br>
+            <main class="content" id="dashboard">
+                <section class="page-heading">
+                    <div class="heading-title">
+                        <div class="heading-icon">⬡</div>
+                        <div>
+                            <h1>Produtos</h1>
+                            <p>Gerencie os produtos do seu estoque</p>
+                        </div>
+                    </div>
+                    <button class="primary-button" id="addButton"><span>＋</span>Adicionar Produto</button>
+                </section>
 
-            <label for="descrição">Descrição</label><br>
-            <input type="text" name="descricao" id="descricao"><br>
+                <section class="summary-cards">
+                    <article class="summary-card blue">
+                        <div class="summary-icon">⬡</div>
+                        <div><strong id="totalProducts">5</strong><span>Total de Produtos</span></div>
+                    </article>
+                    <article class="summary-card green">
+                        <div class="summary-icon">▣</div>
+                        <div><strong id="totalStock">480</strong><span>Estoque Total</span></div>
+                    </article>
+                    <article class="summary-card purple">
+                        <div class="summary-icon">＄</div>
+                        <div><strong id="totalValue">R$ 3.360,00</strong><span>Valor Total</span></div>
+                    </article>
+                </section>
 
-            <label for="preco">Preço</label><br>
-            <input type="text" name="preco" id="preco"><br>
+                <section class="table-panel" id="produtos">
+                    <div class="table-tools">
+                        <label class="search-box">
+                            <span>⌕</span>
+                            <input type="search" id="searchInput" placeholder="Buscar produto...">
+                        </label>
+                        <select id="categoryFilter" aria-label="Filtrar categoria">
+                            <option value="">Todos</option>
+                            <option>Alimento</option>
+                            <option>Fruta</option>
+                            <option>Padaria</option>
+                            <option>Bebida</option>
+                        </select>
+                    </div>
 
-            <label for="produto"> Quantidade</label><br>
-            <input type="text" name="quantidade" id="quantidade"><br>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Produto</th><th>Descrição</th>
+                                    <th>Preço</th><th>Quantidade</th><th>Valor Total</th><th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productRows"></tbody>
+                        </table>
+                    </div>
 
-            <button id="mudar" type="submit">Enviar</button>
-        </Form>
-        <button id="cancelar">X</button>
+                    <div class="table-footer">
+                        <span id="recordCount">Mostrando 1 a 5 de 5 registros</span>
+                        <div class="pagination"><button disabled>‹</button><button class="current">1</button><button disabled>›</button></div>
+                    </div>
+                </section>
+            </main>
+        </section>
     </div>
+
+    <div class="modal-backdrop" id="productModal" hidden>
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="closeModal" aria-label="Fechar">×</button>
+            <h2 id="modalTitle">Adicionar produto</h2>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <label>Nome do produto<input id="productName" required maxlength="60" placeholder="Ex.: Arroz 5KG"></label>
+                <label>Descrição<input id="productCategory" required maxlength="40" placeholder="Ex.: Alimento"></label>
+                <div class="form-row">
+                    <label>Preço (R$)<input id="productPrice" required type="number" min="0" step="0.01"></label>
+                    <label>Quantidade<input id="productQuantity" required type="number" min="0" step="1"></label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button" id="cancelModal">Cancelar</button>
+                    <button type="submit" class="primary-button">Salvar produto</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
     <script type="module" src="../JavaScript/Tela_Principal.js"></script>
 </body>
 </html>

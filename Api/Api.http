@@ -39,7 +39,7 @@ Authorization: Bearer {{login.response.body.$.token}}
 
 
 ###
-DELETE {{Api_HostAddress}}/api/Produto/Excluir/4
+DELETE {{Api_HostAddress}}/api/Produto/Excluir/1
 Accept: application/json
 Authorization: Bearer {{login.response.body.$.token}}
 
