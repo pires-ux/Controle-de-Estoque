@@ -1,6 +1,5 @@
 ﻿
 using Api.Models;
-using Api.Migrations;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;

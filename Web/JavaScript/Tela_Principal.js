@@ -324,33 +324,5 @@ modal.addEventListener("click", event => {
     }
 });
 
-// MENU RESPONSIVO
-document.querySelector("#menuToggle").addEventListener("click", () => {
-    document.querySelector("#sidebar").classList.toggle("open");
-});
-
-// SAIR
-document.querySelector("#logoutButton").addEventListener("click", () => {
-    localStorage.removeItem("token");
-
-    window.location.href = "../Html/Login.html";
-});
-
-// NAVEGAÇÃO
-document.querySelectorAll(".nav-link").forEach(link => {
-    link.addEventListener("click", () => {
-
-        document.querySelectorAll(".nav-link").forEach(item => {
-            item.classList.remove("active");
-        });
-
-        link.classList.add("active");
-
-        if (window.innerWidth <= 760) {
-            document.querySelector("#sidebar").classList.remove("open");
-        }
-    });
-});
-
 // INICIAR PAINEL
 listarProdutos();

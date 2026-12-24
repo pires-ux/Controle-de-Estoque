@@ -30,7 +30,7 @@ formulario.addEventListener("submit", async (event) => {
             const resultado = await response.json();
             localStorage.setItem("jwt", resultado.token);
 
-            alert("Login realizado com sucesso!");
+            console.log("Login realizado com sucesso!");
             localStorage.setItem("token", resultado.token)
 
             window.location.href = "../Html/Tela_Principal.html";
