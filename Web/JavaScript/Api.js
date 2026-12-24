@@ -1,7 +1,7 @@
-const apiMostrar = "https://localhost:7140/api/Produto/Mostrar";
-const apiExcluir = "https://localhost:7140/api/Produto/Excluir";
-const apiEditar = "https://localhost:7140/api/Produto/EditarProduto";
-const apiAdicionar = "https://localhost:7140/api/Produto/AddProduto";
+const apiMostrar = "https://controle-de-estoque-nb40.onrender.com/api/Produto/Mostrar";
+const apiExcluir = "https://controle-de-estoque-nb40.onrender.com/api/Produto/Excluir";
+const apiEditar = "https://controle-de-estoque-nb40.onrender.com/api/Produto/EditarProduto";
+const apiAdicionar = "https://controle-de-estoque-nb40.onrender.com/api/Produto/AddProduto";
 
 function headersAutenticados(conteudoJson = false) {
     const token = localStorage.getItem("token");

@@ -1,5 +1,5 @@
 
-const api = "https://localhost:7140/api/Usuario/login";
+const api = "https://controle-de-estoque-nb40.onrender.com/api/Usuario/login";
 
 console.log("iniciado")
 

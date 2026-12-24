@@ -1,5 +1,5 @@
 
-const API_URL = "https://localhost:7140/api/Usuario/cadastro";
+const API_URL = "https://controle-de-estoque-nb40.onrender.com/api/Usuario/cadastro";
 
 const form = document.querySelector(".cadastro");
 
