@@ -1,17 +1,13 @@
 using Api.Data;
-using Api.Models;
 using Api.Repositorys;
 using Api.Repositorys.Interface;
 using Api.Services;
 using Api.Services.Interface;
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Identity.Abstractions;
-using Microsoft.Identity.Web;
-using Microsoft.Identity.Web.Resource;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using Api.Middleware;
 
 namespace Api
 {
@@ -74,6 +70,8 @@ namespace Api
                 app.MapOpenApi();
             }
             app.UseHttpsRedirection();
+
+            app.UseMiddleware<Verificacao>();
 
             app.UseCors("Frontend");
 
