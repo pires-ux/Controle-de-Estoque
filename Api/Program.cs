@@ -60,7 +60,7 @@ namespace Api
                 options.AddPolicy("Frontend", policy =>
                 {
                     policy
-                        .WithOrigins("http://localhost:5500", "https://controle-de-estoque-web.vercel.app/")
+                        .WithOrigins("http://localhost:5500", "https://controle-de-estoque-web.vercel.app")
                         .AllowAnyHeader()
                         .AllowAnyMethod();
                 });
