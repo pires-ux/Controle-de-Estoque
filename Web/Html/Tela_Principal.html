@@ -50,13 +50,11 @@
                             <span aria-hidden="true">⌕</span>
                             <input type="search" id="searchInput" placeholder="Buscar produto..." aria-label="Buscar produto">
                         </label>
-                        <select id="categoryFilter" aria-label="Filtrar por categoria">
-                            <option value="">Todos</option>
-                            <option>Alimento</option>
-                            <option>Fruta</option>
-                            <option>Padaria</option>
-                            <option>Bebida</option>
-                        </select>
+                        <label class="category-filter-label" for="categoryFilter">Categoria
+                            <select id="categoryFilter" aria-label="Filtrar por categoria">
+                                <option value="">Todas as categorias</option>
+                            </select>
+                        </label>
                     </div>
 
                     <div class="table-scroll">
@@ -64,7 +62,7 @@
                             <thead>
                                 <tr>
                                     <th scope="col">Produto</th>
-                                    <th scope="col">Descrição</th>
+                                    <th scope="col">Categoria</th>
                                     <th scope="col">Preço</th>
                                     <th scope="col">Quantidade</th>
                                     <th scope="col">Valor total</th>
@@ -93,8 +91,9 @@
                 <label>Nome do produto
                     <input id="productName" required maxlength="60" placeholder="Ex.: Arroz 5KG">
                 </label>
-                <label>Descrição
-                    <input id="productCategory" required maxlength="40" placeholder="Ex.: Alimento">
+                <label>Categoria
+                    <input id="productCategory" required maxlength="40" list="categorySuggestions" placeholder="Ex.: Alimentos">
+                    <datalist id="categorySuggestions"></datalist>
                 </label>
                 <div class="form-row">
                     <label>Preço (R$)
