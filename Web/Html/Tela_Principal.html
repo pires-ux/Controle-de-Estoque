@@ -1,56 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel</title>
+    <meta name="theme-color" content="#f4f3ef">
+    <title>Produtos | Controle de Estoque</title>
     <link rel="stylesheet" href="../Css/Telas.css">
 </head>
 <body>
-    
     <div class="layout">
         <section class="main-area">
             <header class="topbar">
-                <div class="topbar-brand">
-                    <span class="topbar-icon">◇</span>
+                <a class="topbar-brand" href="../Html/Tela_Principal.html" aria-label="Controle de Estoque - início">
+                    <span class="brand-mark" aria-hidden="true">C</span>
                     <span>Controle de Estoque</span>
-                </div>
+                </a>
             </header>
 
             <main class="content" id="dashboard">
                 <section class="page-heading">
-                    <div class="heading-title">
-                        <div class="heading-icon">⬡</div>
-                        <div>
-                            <h1>Produtos</h1>
-                            <p>Gerencie os produtos do seu estoque</p>
-                        </div>
+                    <div>
+                        <p class="eyebrow">VISÃO GERAL</p>
+                        <h1>Produtos</h1>
+                        <p class="page-description">Gerencie os produtos do seu estoque</p>
                     </div>
-                    <button class="primary-button" id="addButton"><span>＋</span>Adicionar Produto</button>
+                    <button class="primary-button" id="addButton" type="button">
+                        <span aria-hidden="true">＋</span> Adicionar produto
+                    </button>
                 </section>
 
-                <section class="summary-cards">
-                    <article class="summary-card blue">
-                        <div class="summary-icon">⬡</div>
-                        <div><strong id="totalProducts">5</strong><span>Total de Produtos</span></div>
+                <section class="summary-cards" aria-label="Resumo do estoque">
+                    <article class="summary-card">
+                        <span class="summary-label">Total de produtos</span>
+                        <strong id="totalProducts">0</strong>
                     </article>
-                    <article class="summary-card green">
-                        <div class="summary-icon">▣</div>
-                        <div><strong id="totalStock">480</strong><span>Estoque Total</span></div>
+                    <article class="summary-card">
+                        <span class="summary-label">Estoque total</span>
+                        <strong id="totalStock">0</strong>
                     </article>
-                    <article class="summary-card purple">
-                        <div class="summary-icon">＄</div>
-                        <div><strong id="totalValue">R$ 3.360,00</strong><span>Valor Total</span></div>
+                    <article class="summary-card">
+                        <span class="summary-label">Valor total</span>
+                        <strong id="totalValue">R$ 0,00</strong>
                     </article>
                 </section>
 
-                <section class="table-panel" id="produtos">
+                <section class="table-panel" id="produtos" aria-label="Lista de produtos">
                     <div class="table-tools">
                         <label class="search-box">
-                            <span>⌕</span>
-                            <input type="search" id="searchInput" placeholder="Buscar produto...">
+                            <span aria-hidden="true">⌕</span>
+                            <input type="search" id="searchInput" placeholder="Buscar produto..." aria-label="Buscar produto">
                         </label>
-                        <select id="categoryFilter" aria-label="Filtrar categoria">
+                        <select id="categoryFilter" aria-label="Filtrar por categoria">
                             <option value="">Todos</option>
                             <option>Alimento</option>
                             <option>Fruta</option>
@@ -63,8 +63,12 @@
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Produto</th><th>Descrição</th>
-                                    <th>Preço</th><th>Quantidade</th><th>Valor Total</th><th>Ações</th>
+                                    <th scope="col">Produto</th>
+                                    <th scope="col">Descrição</th>
+                                    <th scope="col">Preço</th>
+                                    <th scope="col">Quantidade</th>
+                                    <th scope="col">Valor total</th>
+                                    <th scope="col">Ações</th>
                                 </tr>
                             </thead>
                             <tbody id="productRows"></tbody>
@@ -72,8 +76,7 @@
                     </div>
 
                     <div class="table-footer">
-                        <span id="recordCount">Mostrando 1 a 5 de 5 registros</span>
-                        <div class="pagination"><button disabled>‹</button><button class="current">1</button><button disabled>›</button></div>
+                        <span id="recordCount">Carregando registros...</span>
                     </div>
                 </section>
             </main>
@@ -82,15 +85,24 @@
 
     <div class="modal-backdrop" id="productModal" hidden>
         <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-            <button class="modal-close" id="closeModal" aria-label="Fechar">×</button>
+            <button class="modal-close" id="closeModal" type="button" aria-label="Fechar">×</button>
+            <p class="eyebrow">ESTOQUE</p>
             <h2 id="modalTitle">Adicionar produto</h2>
             <form id="productForm">
                 <input type="hidden" id="productId">
-                <label>Nome do produto<input id="productName" required maxlength="60" placeholder="Ex.: Arroz 5KG"></label>
-                <label>Descrição<input id="productCategory" required maxlength="40" placeholder="Ex.: Alimento"></label>
+                <label>Nome do produto
+                    <input id="productName" required maxlength="60" placeholder="Ex.: Arroz 5KG">
+                </label>
+                <label>Descrição
+                    <input id="productCategory" required maxlength="40" placeholder="Ex.: Alimento">
+                </label>
                 <div class="form-row">
-                    <label>Preço (R$)<input id="productPrice" required type="number" min="0" step="0.01"></label>
-                    <label>Quantidade<input id="productQuantity" required type="number" min="0" step="1"></label>
+                    <label>Preço (R$)
+                        <input id="productPrice" required type="number" min="0" step="0.01">
+                    </label>
+                    <label>Quantidade
+                        <input id="productQuantity" required type="number" min="0" step="1">
+                    </label>
                 </div>
                 <div class="modal-actions">
                     <button type="button" class="secondary-button" id="cancelModal">Cancelar</button>
