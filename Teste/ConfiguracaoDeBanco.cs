@@ -4,8 +4,12 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Runtime.Intrinsics.Arm;
+using System.Runtime.Intrinsics.X86;
 using System.Text;
 
 
@@ -26,8 +30,8 @@ namespace Teste
                 }
 
                 Services.AddDbContext<Banco>(options =>
-                options.UseSqlServer(
-                    "Server=localhost\\SQLEXPRESS;Database=teste;Trusted_Connection=True;TrustServerCertificate=True"));
+                options.UseNpgsql(
+                    "Host=localhost;Port=5432;Database=Teste;Username=postgres;Password=adriano;"));
             });
             
         }

@@ -53,7 +53,7 @@ namespace Api.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("Produtos");
+                    b.ToTable("Produtos", (string)null);
                 });
 
             modelBuilder.Entity("Api.Models.Usuario", b =>
@@ -79,7 +79,7 @@ namespace Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Usuarios");
+                    b.ToTable("Usuarios", (string)null);
                 });
 
             modelBuilder.Entity("Api.Models.Produto", b =>
