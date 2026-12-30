@@ -1,35 +1,23 @@
-.cadastro{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    margin-top: 20%;
-    margin-left: 25%;
-    margin-right: 25%;
-    background-color: #a2c7eb;
-    border-radius: 20px;
-    box-shadow: 5px 5px 20px rgba(0, 0, 0);
-}
-
-#nome, #email, #senha{
-    width: 200px;
-    padding: 10px;
-    margin-bottom: 10px;
-    border: none;
-    border-radius: 5px;
-}
-
-#btnCadastrar{
-    background-color: #040563;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-bottom: 10px;
-}
-
-#link{
-    text-align: center;
-}
+* { box-sizing: border-box; }
+:root { --page: #f4f3ef; --surface: #fff; --border: #deddd6; --text: #252622; --muted: #77776f; --green: #285c4d; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+* { margin: 0; padding: 0; }
+body { min-width: 320px; min-height: 100vh; background: var(--page); color: var(--text); }
+.auth-topbar { min-height: 68px; display: flex; align-items: center; padding: 0 max(24px, calc((100% - 1100px) / 2)); background: var(--surface); border-bottom: 1px solid var(--border); }
+.auth-brand { display: inline-flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; font-size: 17px; font-weight: 700; }
+.brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; background: var(--green); color: white; }
+.auth-main { width: min(100% - 32px, 440px); margin: clamp(40px, 8vh, 85px) auto 40px; }
+.auth-card { padding: 32px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); }
+.eyebrow { margin-bottom: 9px; color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: .12em; }
+.auth-card h1 { font-size: 27px; margin-bottom: 5px; }
+.auth-description { margin-bottom: 27px; color: var(--muted); font-size: 15px; }
+.cadastro { display: grid; gap: 9px; }
+.cadastro label { margin-top: 7px; color: #55564f; font-size: 14px; font-weight: 600; }
+.cadastro input { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 5px; background: white; color: var(--text); font: inherit; }
+.cadastro input:focus-visible { outline: 3px solid #8bb9a9; outline-offset: 1px; }
+#btnCadastrar { min-height: 46px; margin-top: 17px; border: 0; border-radius: 5px; background: var(--green); color: white; font: inherit; font-weight: 650; cursor: pointer; }
+#btnCadastrar:hover { background: #204b3f; }
+#btnCadastrar:disabled { opacity: .65; cursor: wait; }
+.auth-switch { margin-top: 20px; text-align: center; color: var(--muted); font-size: 14px; }
+.auth-switch a { color: var(--green); font-weight: 600; text-underline-offset: 3px; }
+button:focus-visible, a:focus-visible { outline: 3px solid #8bb9a9; outline-offset: 3px; }
+@media (max-width: 480px) { .auth-topbar { min-height: 60px; padding: 0 18px; } .auth-main { margin-top: 38px; } .auth-card { padding: 25px 20px; } }
