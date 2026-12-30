@@ -1,13 +1,12 @@
 import * as Api from "./Api.js";
 
-
 let produtos = [];
-
 let mensagemVazia = "Carregando produtos...";
 
 const productRows = document.querySelector("#productRows");
 const searchInput = document.querySelector("#searchInput");
 const categoryFilter = document.querySelector("#categoryFilter");
+const categorySuggestions = document.querySelector("#categorySuggestions");
 const modal = document.querySelector("#productModal");
 const productForm = document.querySelector("#productForm");
 
@@ -16,44 +15,78 @@ const money = value => Number(value || 0).toLocaleString("pt-BR", {
     currency: "BRL"
 });
 
-// NORMALIZAR OS DADOS RECEBIDOS DA API
 function normalizarProduto(produto) {
     return {
         id: Number(produto.id ?? produto.Id),
         nome: produto.nomeProduto ?? produto.NomeProduto ?? produto.produtoNome ?? produto.ProdutoNome ?? produto.nome ?? produto.Nome ?? "",
-        descricao: produto.descricao ?? produto.Descricao ?? "",
+        categoria: String(produto.categoria ?? produto.Categoria ?? produto.descricao ?? produto.Descricao ?? "").trim(),
         preco: Number(produto.preco ?? produto.Preco ?? 0),
         quantidade: Number(produto.quantidade ?? produto.Quantidade ?? produto.estoque ?? produto.Estoque ?? 0)
     };
 }
 
-// LISTAR PRODUTOS
+function obterCategorias() {
+    const categorias = new Map();
+
+    produtos.forEach(produto => {
+        const categoria = produto.categoria.trim();
+        if (categoria) {
+            const chave = categoria.toLocaleLowerCase("pt-BR");
+            if (!categorias.has(chave)) categorias.set(chave, categoria);
+        }
+    });
+
+    return [...categorias.values()].sort((a, b) => a.localeCompare(b, "pt-BR"));
+}
+
+function atualizarCategorias() {
+    const categoriaSelecionada = categoryFilter.value;
+    const categorias = obterCategorias();
+
+    categoryFilter.replaceChildren(new Option("Todas as categorias", ""));
+    categorySuggestions.replaceChildren();
+
+    categorias.forEach(categoria => {
+        categoryFilter.add(new Option(categoria, categoria));
+        categorySuggestions.appendChild(new Option(categoria));
+    });
+
+    const aindaExiste = categorias.some(
+        categoria => categoria.toLocaleLowerCase("pt-BR") === categoriaSelecionada.toLocaleLowerCase("pt-BR")
+    );
+
+    categoryFilter.value = aindaExiste ? categoriaSelecionada : "";
+}
+
 async function listarProdutos() {
     try {
         const resultado = await Api.Mostrar();
         if (!resultado) return;
         if (!Array.isArray(resultado)) throw new Error("A API não retornou uma lista de produtos.");
+
         produtos = resultado.map(normalizarProduto);
+        atualizarCategorias();
         renderizarProdutos();
     } catch (error) {
         console.error(error);
         mensagemVazia = "Não foi possível carregar os produtos.";
         produtos = [];
+        atualizarCategorias();
         renderizarProdutos();
         alert("Erro ao carregar os produtos.");
     }
 }
 
-// RENDERIZAR TABELA
 function renderizarProdutos() {
-    const pesquisa = searchInput.value.trim().toLowerCase();
-    const categoria = categoryFilter.value;
+    const pesquisa = searchInput.value.trim().toLocaleLowerCase("pt-BR");
+    const categoria = categoryFilter.value.toLocaleLowerCase("pt-BR");
+
     const filtrados = produtos.filter(produto =>
-        produto.nome.toLowerCase().includes(pesquisa) &&
-        (!categoria || produto.descricao === categoria)
+        produto.nome.toLocaleLowerCase("pt-BR").includes(pesquisa) &&
+        (!categoria || produto.categoria.toLocaleLowerCase("pt-BR") === categoria)
     );
 
-    productRows.innerHTML = "";
+    productRows.replaceChildren();
 
     if (filtrados.length === 0) {
         const linha = document.createElement("tr");
@@ -70,7 +103,7 @@ function renderizarProdutos() {
 
         const valores = [
             produto.nome,
-            produto.descricao,
+            produto.categoria || "Sem categoria",
             money(produto.preco),
             String(produto.quantidade),
             money(produto.preco * produto.quantidade)
@@ -109,7 +142,6 @@ function renderizarProdutos() {
     atualizarResumo(filtrados.length);
 }
 
-// ATUALIZAR RESUMO
 function atualizarResumo(totalFiltrado) {
     document.querySelector("#totalProducts").textContent = produtos.length;
     const quantidade = produtos.reduce((total, produto) => total + produto.quantidade, 0);
@@ -119,12 +151,11 @@ function atualizarResumo(totalFiltrado) {
     document.querySelector("#recordCount").textContent = `Mostrando ${totalFiltrado} de ${produtos.length} registros`;
 }
 
-// ABRIR MODAL
 function abrirModal(produto = null) {
     productForm.reset();
     document.querySelector("#productId").value = produto?.id ?? "";
     document.querySelector("#productName").value = produto?.nome ?? "";
-    document.querySelector("#productCategory").value = produto?.descricao ?? "";
+    document.querySelector("#productCategory").value = produto?.categoria ?? "";
     document.querySelector("#productPrice").value = produto?.preco ?? "";
     document.querySelector("#productQuantity").value = produto?.quantidade ?? "";
     document.querySelector("#modalTitle").textContent = produto ? "Editar produto" : "Adicionar produto";
@@ -136,24 +167,26 @@ function fecharModal() {
     modal.hidden = true;
 }
 
-// SALVAR PRODUTO
 productForm.addEventListener("submit", async event => {
     event.preventDefault();
+
     const id = document.querySelector("#productId").value;
     const nome = document.querySelector("#productName").value.trim();
-    const descricao = document.querySelector("#productCategory").value.trim();
+    const categoria = document.querySelector("#productCategory").value.trim();
     const preco = Number(document.querySelector("#productPrice").value);
     const quantidade = Number(document.querySelector("#productQuantity").value);
     const botao = productForm.querySelector('button[type="submit"]');
 
-    if (!nome || !descricao || !Number.isFinite(preco) || preco < 0 || !Number.isInteger(quantidade) || quantidade < 0) {
+    if (!nome || !categoria || !Number.isFinite(preco) || preco < 0 || !Number.isInteger(quantidade) || quantidade < 0) {
         alert("Confira os dados informados.");
         return;
     }
 
+    // A API atual ainda recebe esse campo como "descricao".
+    // O valor representa a categoria e será exibido/filtrado como categoria na interface.
     const novoProduto = id
-        ? { nomeProduto: nome, descricao, preco, quantidade, totalValor: preco * quantidade }
-        : { nomeProduto: nome, descricao, preco, estoque: quantidade, totalValor: preco * quantidade };
+        ? { nomeProduto: nome, descricao: categoria, preco, quantidade, totalValor: preco * quantidade }
+        : { nomeProduto: nome, descricao: categoria, preco, estoque: quantidade, totalValor: preco * quantidade };
 
     botao.disabled = true;
     try {
@@ -176,7 +209,6 @@ productForm.addEventListener("submit", async event => {
     }
 });
 
-// EDITAR E EXCLUIR
 productRows.addEventListener("click", async event => {
     const botao = event.target.closest("button[data-action]");
     if (!botao) return;
